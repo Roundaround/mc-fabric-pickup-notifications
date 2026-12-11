@@ -13,7 +13,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public final class ForgeClient {
   public static void init(FMLJavaModLoadingContext context) {
     AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw()
-        .add(PickupNotificationsHud.LAYER_ID, PickupNotificationsHud::renderHud));
+        .add(PickupNotificationsHud.LAYER_ID, (graphics, _) -> PickupNotificationsHud.renderHud(graphics)));
 
     FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(_ -> PickupNotificationsClient.initClient());
 

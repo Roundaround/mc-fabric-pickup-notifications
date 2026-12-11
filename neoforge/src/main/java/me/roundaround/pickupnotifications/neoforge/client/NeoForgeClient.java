@@ -8,13 +8,13 @@ import me.roundaround.trove.client.gui.screen.ConfigScreen;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 public class NeoForgeClient {
   public static void init(IEventBus modBus, ModContainer container) {
     modBus.addListener(
-        RegisterGuiLayersEvent.class,
+        RegisterHudLayersEvent.class,
         event -> event.registerAboveAll(PickupNotificationsHud.LAYER_ID, PickupNotificationsHud::renderHud)
     );
 

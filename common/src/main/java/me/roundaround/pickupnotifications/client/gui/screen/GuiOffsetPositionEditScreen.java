@@ -80,8 +80,8 @@ public class GuiOffsetPositionEditScreen extends PositionEditScreen {
   }
 
   @Override
-  public void extractRenderState(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    super.extractRenderState(context, mouseX, mouseY, delta);
+  public void extractRenderState(@NotNull GuiGraphicsExtractor context) {
+    super.extractRenderState(context);
 
     context.centeredText(
         this.font,
@@ -93,13 +93,13 @@ public class GuiOffsetPositionEditScreen extends PositionEditScreen {
 
     int i = 0;
     for (PickupNotification<?> notification : this.notifications) {
-      notification.render(context, this.minecraft.getDeltaTracker(), i++);
+      notification.render(context, i++);
     }
   }
 
   @Override
-  public void extractBackground(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    super.extractBackground(context, mouseX, mouseY, delta);
+  public void extractBackground(@NotNull GuiGraphicsExtractor context) {
+    super.extractBackground(context);
     this.inGameHud.renderMockHud(context);
   }
 

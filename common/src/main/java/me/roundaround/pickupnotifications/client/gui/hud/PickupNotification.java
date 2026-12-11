@@ -7,12 +7,10 @@ import me.roundaround.trove.config.value.GuiAlignment;
 import me.roundaround.trove.config.value.GuiAlignment.AlignmentX;
 import me.roundaround.trove.config.value.GuiAlignment.AlignmentY;
 import me.roundaround.trove.config.value.Position;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import org.joml.Matrix3x2fStack;
 
@@ -38,7 +36,7 @@ public abstract class PickupNotification<T> {
     this.timeRemaining = SHOW_DURATION;
   }
 
-  protected abstract void renderIcon(GuiGraphicsExtractor context, DeltaTracker tickCounter);
+  protected abstract void renderIcon(GuiGraphicsExtractor context);
 
   protected abstract Component getFormattedDisplayString(PickupNotificationsConfig config);
 
@@ -46,7 +44,7 @@ public abstract class PickupNotification<T> {
 
   protected abstract void add(T value);
 
-  public void render(GuiGraphicsExtractor context, DeltaTracker tickCounter, int idx) {
+  public void render(GuiGraphicsExtractor context, int idx) {
     PickupNotificationsConfig config = PickupNotificationsConfig.getInstance();
     GuiAlignment alignment = config.guiAlignment.getPendingValue();
     Position offset = config.guiOffset.getPendingValue();
@@ -79,7 +77,7 @@ public abstract class PickupNotification<T> {
     x += xAdjust * scale;
     y += yAdjust * scale;
 
-    this.renderBackgroundAndText(context, tickCounter, idx, x, y, fullWidth);
+    this.renderBackgroundAndText(context, idx, x, y, fullWidth);
   }
 
   @SuppressWarnings("unchecked")
@@ -118,7 +116,6 @@ public abstract class PickupNotification<T> {
 
   protected void renderBackgroundAndText(
       GuiGraphicsExtractor context,
-      DeltaTracker tickCounter,
       int idx,
       float x,
       float y,
@@ -157,13 +154,13 @@ public abstract class PickupNotification<T> {
     }
 
     {
-      float partialPopTimeRemaining = this.popTimeRemaining - tickCounter.getGameTimeDeltaPartialTick(false);
+      float partialPopTimeRemaining = this.popTimeRemaining - context.deltaTracker().getGameTimeDeltaPartialTick(false);
 
       matrices.pushMatrix();
       matrices.translate(rightAligned ? totalWidth - LEFT_PADDING - height + 0.25f : LEFT_PADDING - 0.5f, -0.5f);
       matrices.scale(height / 16f, height / 16f);
 
-      float popAmount = Mth.clamp(partialPopTimeRemaining, 0, 5) / 5f;
+      float popAmount = Math.clamp(partialPopTimeRemaining, 0, 5) / 5f;
       float popScale = 1f + popAmount;
 
       matrices.pushMatrix();
@@ -171,7 +168,7 @@ public abstract class PickupNotification<T> {
       matrices.scale(1f / popScale, (1f + popScale) / 2f);
       matrices.translate(-8, -12);
 
-      this.renderIcon(context, tickCounter);
+      this.renderIcon(context);
 
       matrices.popMatrix();
       matrices.popMatrix();
@@ -201,18 +198,18 @@ public abstract class PickupNotification<T> {
     long renderTime = Util.getMillis();
 
     // 50ms per tick
-    float partialTick = Mth.clamp((renderTime - this.lastTick) / 50f, 0, 1);
+    float partialTick = Math.clamp((renderTime - this.lastTick) / 50f, 0, 1);
     float partialTimeRemaining = this.timeRemaining - partialTick;
 
     if (this.originalTimeRemaining > ANIM_IN_FINISH_TIME) {
       // Animating in
       float animTime = Math.max(0f, partialTimeRemaining) - ANIM_IN_FINISH_TIME;
-      float basePercent = Mth.clamp(animTime / ANIM_DURATION, 0, 1);
+      float basePercent = Math.clamp(animTime / ANIM_DURATION, 0, 1);
       return basePercent * basePercent;
     } else if (partialTimeRemaining < ANIM_DURATION) {
       // Animating out
       float animTime = Math.max(0f, partialTimeRemaining);
-      float basePercent = Mth.clamp(animTime / ANIM_DURATION, 0, 1);
+      float basePercent = Math.clamp(animTime / ANIM_DURATION, 0, 1);
       return 1f - (basePercent * basePercent);
     } else {
       // Fully showing

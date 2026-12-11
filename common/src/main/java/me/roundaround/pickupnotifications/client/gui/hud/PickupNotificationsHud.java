@@ -5,7 +5,6 @@ import me.roundaround.pickupnotifications.event.ExperiencePickup;
 import me.roundaround.pickupnotifications.event.ItemPickup;
 import me.roundaround.pickupnotifications.generated.Constants;
 import me.roundaround.trove.event.ClientLifecycle;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -30,8 +29,8 @@ public class PickupNotificationsHud {
     ItemPickup.register(INSTANCE::handleItemPickedUp);
   }
 
-  public static void renderHud(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
-    INSTANCE.render(context, tickCounter);
+  public static void renderHud(GuiGraphicsExtractor context) {
+    INSTANCE.render(context);
   }
 
   private void tick() {
@@ -63,7 +62,7 @@ public class PickupNotificationsHud {
     }
   }
 
-  private void render(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+  private void render(GuiGraphicsExtractor context) {
     if (!PickupNotificationsConfig.getInstance().modEnabled.getValue()) {
       return;
     }
@@ -78,7 +77,7 @@ public class PickupNotificationsHud {
 
     int i = 0;
     for (PickupNotification<?> notification : this.currentlyShownNotifications) {
-      notification.render(context, tickCounter, i++);
+      notification.render(context, i++);
     }
   }
 

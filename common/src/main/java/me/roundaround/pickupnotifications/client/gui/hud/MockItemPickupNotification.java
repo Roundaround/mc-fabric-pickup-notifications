@@ -1,9 +1,8 @@
 package me.roundaround.pickupnotifications.client.gui.hud;
 
 import me.roundaround.pickupnotifications.config.PickupNotificationsConfig;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -32,8 +31,8 @@ public class MockItemPickupNotification extends PickupNotification<Void> {
   }
 
   @Override
-  protected void renderIcon(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
-    context.blit(RenderPipelines.GUI_TEXTURED, this.sprite, 0, 0, 0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+  protected void renderIcon(GuiGraphicsExtractor context) {
+    context.blit(GuiPipeline.TEXTURED, this.sprite, 0, 0, 0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
   }
 
   @Override

@@ -2,9 +2,8 @@ package me.roundaround.pickupnotifications.client.gui.hud;
 
 import me.roundaround.pickupnotifications.config.PickupNotificationsConfig;
 import me.roundaround.trove.client.gui.util.GuiUtil;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -35,18 +34,18 @@ public class ExperiencePickupNotification extends PickupNotification<Integer> {
   }
 
   @Override
-  protected void renderIcon(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+  protected void renderIcon(GuiGraphicsExtractor context) {
     int index = this.getOrbSize();
     int u = index % 4 * ICON_SIZE;
     int v = index / 4 * ICON_SIZE;
 
-    float t = (this.age + tickCounter.getGameTimeDeltaPartialTick(false)) / 2f;
+    float t = (this.age + context.deltaTracker().getGameTimeDeltaPartialTick(false)) / 2f;
     float r = (Mth.sin(t) + 1) * 0.5f;
     float b = (Mth.sin(t + (float) (Math.PI * 4 / 3)) + 1) * 0.1f;
     int color = GuiUtil.genColorInt(r, 1, b);
 
     context.blit(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         TEXTURE,
         0,
         0,

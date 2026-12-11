@@ -2,7 +2,6 @@ package me.roundaround.pickupnotifications.client.gui.hud;
 
 import me.roundaround.pickupnotifications.config.PickupNotificationsConfig;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -22,7 +21,7 @@ public class ItemPickupNotification extends PickupNotification<ItemStack> {
   }
 
   @Override
-  protected void renderIcon(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+  protected void renderIcon(GuiGraphicsExtractor context) {
     context.fakeItem(this.stack, 0, 0);
   }
 

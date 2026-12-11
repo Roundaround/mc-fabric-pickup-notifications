@@ -2,7 +2,7 @@ package me.roundaround.pickupnotifications.client.gui.hud;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -75,9 +75,9 @@ public class MockInGameHud {
     int x = getHotbarLeft(context);
     int y = getHotbarTop(context);
 
-    context.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_TEXTURE, x, y, HOTBAR_WIDTH, HOTBAR_HEIGHT);
+    context.blitSprite(GuiPipeline.TEXTURED, HOTBAR_TEXTURE, x, y, HOTBAR_WIDTH, HOTBAR_HEIGHT);
     context.blitSprite(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         HOTBAR_SELECTION_TEXTURE,
         x - 1 + MOCK_SELECTED_SLOT * SLOT_SIZE,
         y - 1,
@@ -94,7 +94,7 @@ public class MockInGameHud {
       int itemX = x + 1 + slot * SLOT_SIZE + 2;
       int itemY = context.guiHeight() - SLOT_SIZE + 1;
 
-      context.blit(RenderPipelines.GUI_TEXTURED, item.sprite(), itemX, itemY, 0f, 0f, ITEM_SIZE, ITEM_SIZE, ITEM_SIZE,
+      context.blit(GuiPipeline.TEXTURED, item.sprite(), itemX, itemY, 0f, 0f, ITEM_SIZE, ITEM_SIZE, ITEM_SIZE,
           ITEM_SIZE);
       if (item.count() > 1) {
         // Matches vanilla GuiGraphics#renderItemCount: count drawn bottom-right of the 16px icon.
@@ -110,7 +110,7 @@ public class MockInGameHud {
     int progress = (int) (MOCK_XP_PROGRESS * (HOTBAR_WIDTH + 1f));
 
     context.blitSprite(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         EXPERIENCE_BAR_BACKGROUND_TEXTURE,
         x,
         y,
@@ -118,7 +118,7 @@ public class MockInGameHud {
         XP_BAR_HEIGHT
     );
     context.blitSprite(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         EXPERIENCE_BAR_PROGRESS_TEXTURE,
         HOTBAR_WIDTH,
         XP_BAR_HEIGHT,
@@ -195,8 +195,8 @@ public class MockInGameHud {
         icon = half;
       }
 
-      context.blitSprite(RenderPipelines.GUI_TEXTURED, empty, x + offset, y, ICON_SIZE, ICON_SIZE);
-      context.blitSprite(RenderPipelines.GUI_TEXTURED, icon, x + offset, y, ICON_SIZE, ICON_SIZE);
+      context.blitSprite(GuiPipeline.TEXTURED, empty, x + offset, y, ICON_SIZE, ICON_SIZE);
+      context.blitSprite(GuiPipeline.TEXTURED, icon, x + offset, y, ICON_SIZE, ICON_SIZE);
     }
   }
 
